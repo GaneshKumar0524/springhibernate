@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: springboot-bank-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: springboot-bank
+  template:
+    metadata:
+      labels:
+        app: springboot-bank
+    spec:
+      containers:
+        - name: springboot-bank
+          image: springhibernate:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
